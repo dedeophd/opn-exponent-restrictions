@@ -1,6 +1,6 @@
 # Odd Perfect Numbers: Exponent Restrictions
 
-Computational verification materials for **Exceptional Exponents for Odd Perfect Numbers Not Divisible by Three**, by **M. R. DeDeo**.
+Computational verification materials for **An Exponent Restriction for Odd Perfect Numbers Not Divisible by Three**, by **M. R. DeDeo**.
 
 ## Mathematical result
 
