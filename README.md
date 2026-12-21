@@ -12,35 +12,35 @@ The proof combines cyclotomic divisibility, abundancy estimates, exact finite co
 
 ## Download and run
 
-Download the verification ZIP archive from this repository and extract it. The archive contains a directory named `OPN\\\\\\\\\\\\\\\_verification`. Preserve its internal directory structure.
+Download the verification ZIP archive from this repository and extract it. The archive contains a directory named `OPN_verification`. Preserve its internal directory structure.
 
 **Requirements:** Python 3.8 or later. No third-party Python packages are required. LaTeX is not needed to run the verification.
 
 Open a terminal in the extracted directory and run:
 
 ```bash
-cd OPN\\\\\\\\\\\\\\\_verification
-python3 verify\\\\\\\\\\\\\\\_all.py
+cd OPN_verification
+python3 verify_all.py
 ```
 
 On Windows, if Python is installed through the Python launcher, use:
 
 ```powershell
-cd OPN\\\\\\\\\\\\\\\_verification
-py -3 verify\\\\\\\\\\\\\\\_all.py
+cd OPN_verification
+py -3 verify_all.py
 ```
 
 The driver checks seventeen SHA-256 manifest entries, copies the verification programs and records into a temporary directory, and runs five verification tasks there. The packaged records remain unchanged.
 
-A successful run prints a JSON object containing `"status": "PASS"`, `"manifest\\\\\\\\\\\\\\\_files": 17`, and five check results, each with `"status": "PASS"`.
+A successful run prints a JSON object containing `"status": "PASS"`, `"manifest_files": 17`, and five check results, each with `"status": "PASS"`.
 
 To save your own reproduction receipt:
 
 ```bash
-python3 verify\\\\\\\\\\\\\\\_all.py > new\\\\\\\\\\\\\\\_reproduction\\\\\\\\\\\\\\\_receipt.json
+python3 verify_all.py > new_reproduction_receipt.json
 ```
 
-The archived `reproduction\\\\\\\\\\\\\\\_receipt.json` records a successful run with Python 3.12.14. Each task has a 120-second timeout; slower hardware may exceed this limit. A timeout indicates that the task did not finish within the allotted time, rather than a failed mathematical inequality.
+The archived `reproduction_receipt.json` records a successful run with Python 3.12.14. Each task has a 120-second timeout; slower hardware may exceed this limit. A timeout indicates that the task did not finish within the allotted time, rather than a failed mathematical inequality.
 
 ## Expected results
 
@@ -63,17 +63,17 @@ The ZIP contains nineteen files: eight Python programs, seven JSON records, a RE
 
 |File or directory|Purpose|
 |-|-|
-|`verify\\\\\\\\\\\\\\\_all.py`|Runs the manifest check and all five verification tasks|
+|`verify_all.py`|Runs the manifest check and all five verification tasks|
 |`MANIFEST.sha256`|Records hashes for seventeen packaged files|
-|`reproduction\\\\\\\\\\\\\\\_receipt.json`|Archived successful execution receipt|
-|`verification/opn\\\\\\\\\\\\\\\_pivot16/`|Source factorizations, residue exclusions, and their certificate|
-|`verification/opn\\\\\\\\\\\\\\\_audit17/`|Source-certificate checker invoked by the two-exception task|
-|`verification/opn\\\\\\\\\\\\\\\_stage18/`|Two-exception bounds and archived results|
-|`verification/opn\\\\\\\\\\\\\\\_stage19/`|Three-output enumeration, separate finite-maximum checker, and certificates|
-|`verification/opn\\\\\\\\\\\\\\\_review25/`|Enumeration using unordered output supports and its receipt|
-|`verification/opn\\\\\\\\\\\\\\\_stage21/`|Forced-divisor seed-family computation and certificate|
-|`OPN\\\\\\\\\\\\\\\_py\\\\\\\\\\\\\\\_listings.tex`|Optional legacy LaTeX wrapper for Python listings|
-|`OPN\\\\\\\\\\\\\\\_json\\\\\\\\\\\\\\\_listings.tex`|Optional legacy LaTeX wrapper for JSON listings|
+|`reproductionreceipt.json`|Archived successful execution receipt|
+|`verification/opn_pivot16/`|Source factorizations, residue exclusions, and their certificate|
+|`verification/opn_audit17/`|Source-certificate checker invoked by the two-exception task|
+|`verification/opn_stage18/`|Two-exception bounds and archived results|
+|`verification/opn_stage19/`|Three-output enumeration, separate finite-maximum checker, and certificates|
+|`verification/opn_review25/`|Enumeration using unordered output supports and its receipt|
+|`verification/opn_stage21/`|Forced-divisor seed-family computation and certificate|
+|`OPN_py_listings.tex`|Optional legacy LaTeX wrapper for Python listings|
+|`OPN_json_istings.tex`|Optional legacy LaTeX wrapper for JSON listings|
 
 The directory names are retained because the programs use relative paths. The two LaTeX wrappers are not needed for verification. The formatted computational supplement accompanies the paper separately.
 
